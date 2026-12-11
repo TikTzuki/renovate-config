@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Defaults for every TikTzuki repo: one grouped PR a month, majors separate, security fixes any time, never automerge.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Asia/Ho_Chi_Minh",
+  "schedule": ["* 0-6 1 * *"],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-6 1 * *"]
+  },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null,
+    "labels": ["dependencies", "security"]
+  },
+  "packageRules": [
+    {
+      "description": "One PR per repo for everything that is not a major bump",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch"
+    },
+    {
+      "description": "Many registries (ghcr, quay) give no release date; without this, minimumReleaseAge would hold those updates forever",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Our own images: ci-templates deploy.yml writes their tags (8-char git sha), Renovate must not",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/(^|/)(tiktuzki|tiktzuki)//"],
+      "enabled": false
+    }
+  ]
+}

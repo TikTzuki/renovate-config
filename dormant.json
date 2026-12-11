@@ -1,0 +1,6 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "For dormant or study repos: list updates on the Dependency Dashboard only; a PR opens when you tick its box. Security fixes still open on their own.",
+  "dependencyDashboardApproval": true,
+  "lockFileMaintenance": { "enabled": false }
+}
